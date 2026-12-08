@@ -4,17 +4,16 @@ package com.gameoffline.app
 import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 
 class MainActivity : Activity() {
-
-    private val bg = Color.rgb(10, 12, 30)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,15 +25,15 @@ class MainActivity : Activity() {
 
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(25, 35, 25, 35)
             gravity = Gravity.CENTER_HORIZONTAL
-            setBackgroundColor(bg)
+            setPadding(24, 35, 24, 35)
+            setBackgroundColor(Color.rgb(10, 12, 30))
         }
 
         scroll.addView(layout)
 
         val title = TextView(this).apply {
-            text = "GAME OFFLINE"
+            text = "🎮 GAME OFFLINE"
             textSize = 30f
             setTextColor(Color.CYAN)
             gravity = Gravity.CENTER
@@ -42,75 +41,88 @@ class MainActivity : Activity() {
         layout.addView(title)
 
         val subtitle = TextView(this).apply {
-            text = "PILIH PERMAINAN"
-            textSize = 18f
+            text = "PILIH PERMAINAN FAVORITMU"
+            textSize = 15f
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
         }
         layout.addView(subtitle)
 
-        addMenu(layout, "SNAKE GAME") {
+        addCard(layout, "🐍", "SNAKE GAME") {
             showSnake()
         }
 
-        addMenu(layout, "RACING GAME") {
-            showMessage("Racing akan segera dibuat")
+        addCard(layout, "🏎️", "RACING GAME") {
+            message("Racing akan segera dibuat")
         }
 
-        addMenu(layout, "SPACE SHOOTER") {
-            showMessage("Space Shooter akan segera dibuat")
+        addCard(layout, "🚀", "SPACE SHOOTER") {
+            message("Space Shooter akan segera dibuat")
         }
 
-        addMenu(layout, "PUZZLE GAME") {
-            showMessage("Puzzle akan segera dibuat")
+        addCard(layout, "🧩", "PUZZLE GAME") {
+            message("Puzzle akan segera dibuat")
         }
 
-        addMenu(layout, "KAMERA HD") {
-            showMessage("Kamera sedang disiapkan")
+        addCard(layout, "📷", "KAMERA HD") {
+            message("Kamera sedang disiapkan")
         }
 
-        addMenu(layout, "FOTO DAN GALERI") {
-            showMessage("Galeri sedang disiapkan")
+        addCard(layout, "🖼️", "FOTO & GALERI") {
+            message("Galeri sedang disiapkan")
         }
 
-        addMenu(layout, "REMOTE CAMERA") {
-            showMessage("Remote Camera sedang disiapkan")
+        addCard(layout, "🌐", "REMOTE CAMERA") {
+            message("Remote Camera sedang disiapkan")
         }
 
         setContentView(scroll)
     }
 
-    private fun addMenu(
+    private fun addCard(
         layout: LinearLayout,
+        icon: String,
         label: String,
         action: () -> Unit
     ) {
-        val button = Button(this).apply {
-            text = label
-            textSize = 18f
-            setTextColor(Color.WHITE)
-            setBackgroundColor(Color.rgb(35, 75, 160))
-            isAllCaps = false
+        val card = TextView(this).apply {
+            text = "$icon     $label"
+            textSize = 22f
+            setTextColor(Color.BLACK)
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(25, 15, 15, 15)
+
+            background = GradientDrawable().apply {
+                setColor(Color.WHITE)
+                cornerRadius = 22f
+            }
+
+            isClickable = true
+            isFocusable = true
             setOnClickListener { action() }
         }
 
         val params = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
-            75
+            85
         )
 
         params.setMargins(0, 18, 0, 0)
-        layout.addView(button, params)
+        layout.addView(card, params)
     }
 
     private fun showSnake() {
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(bg)
+            setBackgroundColor(Color.rgb(10, 12, 30))
         }
 
-        val back = Button(this).apply {
-            text = "KEMBALI KE MENU"
+        val back = TextView(this).apply {
+            text = "⬅ KEMBALI KE MENU"
+            textSize = 18f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            setPadding(10, 15, 10, 15)
             setOnClickListener { showMenu() }
         }
 
@@ -134,12 +146,7 @@ class MainActivity : Activity() {
         setContentView(layout)
     }
 
-    private fun showMessage(text: String) {
-        android.widget.Toast.makeText(
-            this,
-            text,
-            android.widget.Toast.LENGTH_SHORT
-        ).show()
+    private fun message(text: String) {
+        Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
     }
 }
-
