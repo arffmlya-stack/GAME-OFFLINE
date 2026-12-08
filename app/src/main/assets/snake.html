@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body {
+  background:#080d20;
+  color:white;
+  text-align:center;
+  font-family:Arial;
+}
+h2 {color:#00eaff}
+canvas {
+  background:#111a35;
+  border:2px solid #00eaff;
+  max-width:95%;
+}
+button {
+  background:#243c80;
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:15px;
+  margin:5px;
+  font-size:20px;
+}
+</style>
+</head>
+<body>
+<h2>🐍 SNAKE GAME</h2>
+<p>Skor: <span id="score">0</span></p>
+<canvas id="game" width="300" height="300"></canvas>
+<div>
+<button onclick="move(0,-1)">⬆️</button><br>
+<button onclick="move(-1,0)">⬅️</button>
+<button onclick="move(0,1)">⬇️</button>
+<button onclick="move(1,0)">➡️</button>
+</div>
+<button onclick="start()">MULAI ULANG</button>
+
+<script>
+const c=document.getElementById("game");
+const ctx=c.getContext("2d");
+let snake,food,dir,score,timer;
+
+function start(){
+ clearInterval(timer);
+ snake=[{x:5,y:5}];
+ food={x:10,y:10};
+ dir={x:1,y:0};
+ score=0;
+ document.getElementById("score").textContent=score;
+ draw();
+ timer=setInterval(step,150);
+}
+
+function move(x,y){
+ if(x!==-dir.x||y!==-dir.y) dir={x,y};
+}
+
+function step(){
+ let h={
+  x:snake[0].x+dir.x,
+  y:snake[0].y+dir.y
+ };
+ if(h.x<0||h.x>=15||h.y<0||h.y>=15||
+ snake.some(s=>s.x===h.x&&s.y===h.y)){
+  clearInterval(timer);
+  alert("Game selesai! Skor: "+score);
+  return;
+ }
+ snake.unshift(h);
+ if(h.x===food.x&&h.y===food.y){
+  score++;
+  document.getElementById("score").textContent=score;
+  food={
+   x:Math.floor(Math.random()*15),
+   y:Math.floor(Math.random()*15)
+  };
+ }else{
+  snake.pop();
+ }
+ draw();
+}
+
+function draw(){
+ ctx.clearRect(0,0,300,300);
+ ctx.fillStyle="#ffcc00";
+ ctx.fillRect(food.x*20,food.y*20,18,18);
+ ctx.fillStyle="#00eaff";
+ snake.forEach(s=>ctx.fillRect(s.x*20,s.y*20,18,18));
+}
+start();
+</script>
+</body>
+</html>
