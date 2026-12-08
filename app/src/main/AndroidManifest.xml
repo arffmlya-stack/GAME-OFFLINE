@@ -1,4 +1,5 @@
 
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -12,7 +13,9 @@
     <application
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:label="GAME OFFLINE"
-        android:allowBackup="true">
+        android:allowBackup="true"
+        android:icon="@drawable/app_icon"
+        android:roundIcon="@drawable/app_icon">
 
         <activity
             android:name=".MainActivity"
@@ -24,5 +27,7 @@
             </intent-filter>
 
         </activity>
+
     </application>
+
 </manifest>
