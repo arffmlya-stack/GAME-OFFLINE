@@ -9,6 +9,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 
@@ -20,12 +21,16 @@ class MainActivity : Activity() {
     }
 
     private fun showMenu() {
+        val scroll = ScrollView(this)
+
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(30, 40, 30, 40)
+            setPadding(25, 35, 25, 35)
             setBackgroundColor(Color.rgb(10, 12, 30))
         }
+
+        scroll.addView(layout)
 
         val title = TextView(this).apply {
             text = "🎮 GAME OFFLINE"
@@ -37,14 +42,26 @@ class MainActivity : Activity() {
 
         val subtitle = TextView(this).apply {
             text = "PLAY • ENJOY • EXPLORE"
-            textSize = 14f
+            textSize = 15f
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
         }
         layout.addView(subtitle)
 
-        addButton(layout, "🎮 PLAY GAME") {
+        addButton(layout, "🐍 GAME SNAKE") {
             showSnake()
+        }
+
+        addButton(layout, "🏎️ GAME RACING") {
+            message("Game Racing akan dibuat berikutnya")
+        }
+
+        addButton(layout, "🚀 SPACE SHOOTER") {
+            message("Space Shooter akan dibuat berikutnya")
+        }
+
+        addButton(layout, "🧩 GAME PUZZLE") {
+            message("Game Puzzle akan dibuat berikutnya")
         }
 
         addButton(layout, "📷 KAMERA HD") {
@@ -63,7 +80,7 @@ class MainActivity : Activity() {
             message("Pengaturan sedang disiapkan")
         }
 
-        setContentView(layout)
+        setContentView(scroll)
     }
 
     private fun addButton(
@@ -76,9 +93,7 @@ class MainActivity : Activity() {
             textSize = 17f
             setTextColor(Color.WHITE)
             setBackgroundColor(Color.rgb(45, 55, 130))
-            setOnClickListener {
-                action()
-            }
+            setOnClickListener { action() }
         }
 
         val params = LinearLayout.LayoutParams(
@@ -86,7 +101,7 @@ class MainActivity : Activity() {
             65
         )
 
-        params.setMargins(0, 15, 0, 0)
+        params.setMargins(0, 12, 0, 0)
         layout.addView(button, params)
     }
 
@@ -98,18 +113,10 @@ class MainActivity : Activity() {
 
         val back = Button(this).apply {
             text = "⬅ KEMBALI"
-            setOnClickListener {
-                showMenu()
-            }
+            setOnClickListener { showMenu() }
         }
 
-        layout.addView(
-            back,
-            LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                60
-            )
-        )
+        layout.addView(back)
 
         val webView = WebView(this).apply {
             settings.javaScriptEnabled = true
@@ -130,10 +137,6 @@ class MainActivity : Activity() {
     }
 
     private fun message(text: String) {
-        Toast.makeText(
-            this,
-            text,
-            Toast.LENGTH_SHORT
-        ).show()
+        Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
     }
 }
